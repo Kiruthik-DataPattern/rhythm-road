@@ -14,6 +14,7 @@ Open `index.html` in a browser. No build step, dependencies or network access.
 | --- | --- |
 | Switch one lane | `A` / `D` or `&larr;` / `&rarr;` |
 | Jump straight to a lane | `1` / `2` / `3` |
+| Mute the metronome | `M` |
 | Restart the run | `R` or the restart button |
 
 Touch controls appear on narrow screens.

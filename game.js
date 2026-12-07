@@ -117,6 +117,7 @@ let beatIndex = -1;
 let lastTime = 0;
 let accumulator = 0;
 let paused = false;
+let muted = false;
 let audio = null;
 
 try {
@@ -615,7 +616,7 @@ function ensureAudio() {
 }
 
 function playTone(kind) {
-  if (!audio) return;
+  if (!audio || muted) return;
   const presets = {
     tick: [880, 0.03, 'square', 0.012],
     switch: [520, 0.05, 'triangle', 0.03],
@@ -665,6 +666,12 @@ window.addEventListener('keydown', (event) => {
   if (event.code === 'KeyR') {
     event.preventDefault();
     restartLevel();
+    return;
+  }
+  if (event.code === 'KeyM') {
+    event.preventDefault();
+    muted = !muted;
+    setMessage(muted ? 'Metronome muted. The beat dots still carry the timing.' : 'Metronome on.');
     return;
   }
   if (event.code === 'Digit1' || event.code === 'Digit2' || event.code === 'Digit3') {
