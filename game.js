@@ -42,7 +42,7 @@ const LEVELS = [
     name: 'Two-Step',
     hint: 'Watch the beat dots. Switch one lane at a time into the open gap before the barrier reaches you.',
     interval: 1.55,
-    leadIn: 2.4,
+    leadIn: 3.2,
     hearts: 3,
     gaps: [1, 0, 2, 0, 1, 2, 0, 1, 2, 1, 0, 2, 1, 0, 2, 1],
     shifts: {},
@@ -52,7 +52,7 @@ const LEVELS = [
     name: 'Crossfade',
     hint: 'Some gaps slide to a new lane late in the approach. Paired rows demand two quick switches.',
     interval: 1.25,
-    leadIn: 2.2,
+    leadIn: 3.0,
     hearts: 3,
     gaps: [0, 2, 1, 2, 0, 1, 2, 0, 1, 0, 2, 1, 0, 2, 1, 2, 0, 1, 2, 0],
     shifts: {
