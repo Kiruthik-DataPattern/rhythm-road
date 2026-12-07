@@ -268,6 +268,9 @@ function resolveRow(row) {
       timer: 0.8,
       color: perfect ? COLORS.gold : COLORS.player
     };
+    if (combo === 5 || combo === 10 || combo === 15) {
+      popup = { text: 'COMBO x' + combo, timer: 1, color: COLORS.gold };
+    }
     playTone(perfect ? 'perfect' : 'good');
   } else {
     hearts -= 1;
