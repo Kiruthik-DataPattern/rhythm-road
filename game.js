@@ -480,6 +480,17 @@ function drawPlayer() {
   ctx.fillStyle = COLORS.cream;
   ctx.fillRect(x - 15, PLAYER_Y - 26, 8, 4);
   ctx.fillRect(x + 7, PLAYER_Y - 26, 8, 4);
+
+  ctx.fillStyle = COLORS.playerDark;
+  ctx.fillRect(x - 26, PLAYER_Y - 16, 4, 8);
+  ctx.fillRect(x + 22, PLAYER_Y - 16, 4, 8);
+
+  ctx.fillStyle = COLORS.cream;
+  ctx.fillRect(x - 2, PLAYER_Y - 19, 4, 8);
+
+  ctx.fillStyle = COLORS.hazard;
+  ctx.fillRect(x - 16, PLAYER_Y + 18, 7, 3);
+  ctx.fillRect(x + 9, PLAYER_Y + 18, 7, 3);
 }
 
 function drawPopup() {
