@@ -1,0 +1,202 @@
+@charset "utf-8";
+
+:root {
+  color-scheme: dark;
+  --ink: #121524;
+  --panel: #1b1f33;
+  --paper: #efe8d8;
+  --muted: #8a92ad;
+  --line: #343a56;
+  --accent: #e2604a;
+  --signal: #6fd3b3;
+  --gold: #f0c05a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+button { font: inherit; }
+
+.shell {
+  width: min(1240px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 28px 0 36px;
+}
+
+.masthead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow,
+.tagline,
+.panel h2,
+dl,
+.message,
+.beat {
+  font-family: Consolas, "Courier New", monospace;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--signal);
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+
+.tagline {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.game-column { min-width: 0; }
+
+.canvas-wrap {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #191d30;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.panel {
+  border-top: 3px solid var(--signal);
+  background: var(--panel);
+}
+
+.panel-section {
+  padding: 17px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel h2 {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.panel p {
+  margin: 0;
+  color: #cdd3e2;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
+}
+
+.status-grid div { min-width: 0; }
+.status-grid span { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+.status-grid strong { font-family: Consolas, monospace; font-size: 17px; font-weight: 400; }
+.status-grid em { display: block; margin-top: 3px; color: var(--muted); font-family: Consolas, monospace; font-size: 10px; font-style: normal; }
+
+.beat { margin-top: 10px !important; color: var(--gold) !important; font-size: 11px !important; }
+
+.groove { display: flex; gap: 5px; }
+.groove i { display: block; width: 38px; height: 8px; background: var(--signal); }
+.groove i.empty { background: var(--line); }
+
+dl { margin: 0; font-size: 12px; }
+dl div { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; }
+dt { color: var(--muted); }
+dd { margin: 0; text-align: right; }
+
+.message.alert { color: var(--accent); }
+
+button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.message {
+  min-height: 64px;
+  padding: 15px 18px;
+  color: var(--signal);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.restart {
+  width: calc(100% - 36px);
+  margin: 0 18px 18px;
+  padding: 11px 12px;
+  border: 1px solid #4a5274;
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  text-align: left;
+}
+
+.restart:hover { border-color: var(--paper); }
+.restart span { float: right; color: var(--muted); font-family: Consolas, monospace; }
+
+.mobile-controls { display: none; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .panel { display: grid; grid-template-columns: 1fr 1fr; border-top-width: 2px; }
+  .panel-section { border-right: 1px solid var(--line); }
+  .message { min-height: 0; }
+  .restart { align-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media (max-width: 600px) {
+  .shell { width: min(100% - 24px, 1240px); padding-top: 18px; }
+  .tagline { display: none; }
+  .panel { display: block; }
+  .panel-section { border-right: 0; }
+  .mobile-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .mobile-controls button {
+    min-height: 52px;
+    border: 1px solid var(--line);
+    background: #232842;
+    color: var(--paper);
+  }
+}

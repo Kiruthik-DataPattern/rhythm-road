@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rhythm Road — a two-level lane-switching rhythm game driven by beat cues and moving hazards.">
+  <title>Rhythm Road</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Rhythm run / 03</p>
+        <h1>Rhythm Road</h1>
+      </div>
+      <p class="tagline">Three lanes. One beat. Find the gap.</p>
+    </header>
+
+    <div class="layout">
+      <section class="game-column" aria-label="Rhythm Road game">
+        <div class="canvas-wrap">
+          <canvas id="game" width="960" height="540" aria-label="Rhythm Road night highway"></canvas>
+        </div>
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button type="button" data-key="left" aria-label="Switch one lane left">&larr;</button>
+          <button type="button" data-key="right" aria-label="Switch one lane right">&rarr;</button>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <section class="panel-section status-grid" aria-label="Run status">
+          <div><span>Level</span><strong id="level">1 / 2</strong></div>
+          <div><span>Rows</span><strong id="rows">0 / 16</strong></div>
+          <div><span>Time</span><strong id="time">00:00.0</strong></div>
+          <div><span>Score</span><strong id="score">0000</strong><em id="best">BEST 0000</em></div>
+        </section>
+        <section class="panel-section">
+          <h2>Groove</h2>
+          <div id="groove" class="groove" aria-label="Three groove points"></div>
+        </section>
+        <section class="panel-section">
+          <h2>Objective</h2>
+          <p id="objective">Ride out sixteen rows. Move into the open lane before each barrier reaches you.</p>
+          <p id="beat" class="beat">Beat 1 of 4 · combo x0</p>
+        </section>
+        <section class="panel-section controls">
+          <h2>Controls</h2>
+          <dl>
+            <div><dt>Switch lane</dt><dd>A D / &larr; &rarr;</dd></div>
+            <div><dt>Direct lane</dt><dd>1 2 3</dd></div>
+            <div><dt>Restart</dt><dd>R</dd></div>
+          </dl>
+        </section>
+        <p id="message" class="message" role="status">Wait for the first barrier. Slide into the open lane.</p>
+        <button id="restart" class="restart" type="button">Restart run <span>R</span></button>
+      </aside>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
