@@ -57,6 +57,7 @@ The run fails when the groove meter reaches zero. Clear both levels to win.
 node tests/smoke.js
 node tests/progression.js
 node tests/damage.js
+node tests/beat.js
 ```
 
 Built with plain HTML, CSS and JavaScript. No assets or libraries.
