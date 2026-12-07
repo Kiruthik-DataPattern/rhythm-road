@@ -333,7 +333,7 @@ function update(dt) {
     for (const row of rows) {
       if (row.resolved) continue;
       const eta = row.arrive - elapsed;
-      if (row.shiftTo !== null && !row.shifted && eta <= 0.7) {
+      if (row.shiftTo !== null && !row.shifted && eta <= 0.8) {
         row.shifted = true;
         row.gap = row.shiftTo;
         playTone('switch');

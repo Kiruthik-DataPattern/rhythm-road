@@ -37,7 +37,7 @@ Touch controls appear on narrow screens.
 **Two-Step** — sixteen static rows on a steady beat. The gaps alternate so you
 learn to move one lane at a time and read the chevrons.
 
-**Crossfade** — twenty rows at a faster beat. Some gaps slide to a new lane 0.7
+**Crossfade** — twenty rows at a faster beat. Some gaps slide to a new lane 0.8
 seconds before impact; the opening lane is telegraphed with a dashed gold box.
 Three paired rows arrive 0.6 seconds apart and demand two quick switches.
 
