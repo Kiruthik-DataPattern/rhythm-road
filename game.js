@@ -111,6 +111,7 @@ let banner = { text: '', timer: 0 };
 let popup = { text: '', timer: 0, color: COLORS.cream };
 let hitFlash = 0;
 let switchFlash = 0;
+let shake = 0;
 let player = { lane: 1, x: LANES[1], lastSwitchAt: -99 };
 let beatIndex = -1;
 let lastTime = 0;
@@ -180,6 +181,7 @@ function loadLevel(index) {
   popup = { text: '', timer: 0, color: COLORS.cream };
   hitFlash = 0;
   switchFlash = 0;
+  shake = 0;
   beatIndex = -1;
   player = { lane: 1, x: LANES[1], lastSwitchAt: -99 };
 
@@ -276,6 +278,7 @@ function resolveRow(row) {
     hearts -= 1;
     combo = 0;
     hitFlash = 0.4;
+    shake = 0.28;
     popup = { text: 'MISS', timer: 0.9, color: COLORS.hazard };
     playTone('hit');
     if (hearts <= 0) {
@@ -316,6 +319,7 @@ function update(dt) {
   popup.timer = Math.max(0, popup.timer - dt);
   hitFlash = Math.max(0, hitFlash - dt);
   switchFlash = Math.max(0, switchFlash - dt);
+  shake = Math.max(0, shake - dt * 2);
 
   if (runState === 'play') {
     elapsed += dt;
@@ -585,6 +589,10 @@ function drawHitFlash() {
 }
 
 function draw() {
+  ctx.save();
+  if (shake > 0 && !REDUCE_MOTION) {
+    ctx.translate((Math.random() - 0.5) * shake * 18, (Math.random() - 0.5) * shake * 18);
+  }
   drawBackground();
   drawRoadMarkings();
   drawRows();
@@ -595,6 +603,7 @@ function draw() {
   drawBanner();
   drawHitFlash();
   drawOverlay();
+  ctx.restore();
 }
 
 function ensureAudio() {
