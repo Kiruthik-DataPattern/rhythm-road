@@ -218,7 +218,7 @@ function syncHud() {
   const beatNumber = Math.max(0, beatIndex % 4) + 1;
   const upcoming = nextRow();
   const gapLabel = upcoming ? ['LEFT', 'CENTRE', 'RIGHT'][upcoming.gap] : 'CLEAR';
-  dom.beat.textContent = 'Beat ' + beatNumber + ' of 4 · combo x' + combo + ' · gap ' + gapLabel;
+  dom.beat.textContent = 'Beat ' + beatNumber + ' of 4 · combo x' + combo + ' / best x' + maxCombo + ' · gap ' + gapLabel;
 }
 
 function setMessage(text) {
