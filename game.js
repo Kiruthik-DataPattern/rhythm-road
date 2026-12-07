@@ -400,7 +400,7 @@ function drawBackground() {
 }
 
 function drawRoadMarkings() {
-  const scroll = (elapsed * 190) % 48;
+  const scroll = REDUCE_MOTION ? 0 : (elapsed * 190) % 48;
   ctx.fillStyle = COLORS.muted;
   for (let y = -48 + scroll; y < H; y += 48) {
     ctx.fillRect(ROAD_L - 6, y, 4, 24);
