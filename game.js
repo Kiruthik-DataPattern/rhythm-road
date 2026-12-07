@@ -110,6 +110,7 @@ let runState = 'play';
 let banner = { text: '', timer: 0 };
 let popup = { text: '', timer: 0, color: COLORS.cream };
 let hitFlash = 0;
+let switchFlash = 0;
 let player = { lane: 1, x: LANES[1], lastSwitchAt: -99 };
 let beatIndex = -1;
 let lastTime = 0;
@@ -178,6 +179,7 @@ function loadLevel(index) {
   banner = { text: level.name, timer: 2 };
   popup = { text: '', timer: 0, color: COLORS.cream };
   hitFlash = 0;
+  switchFlash = 0;
   beatIndex = -1;
   player = { lane: 1, x: LANES[1], lastSwitchAt: -99 };
 
@@ -247,6 +249,7 @@ function setLane(lane) {
   if (lane === player.lane) return;
   player.lane = lane;
   player.lastSwitchAt = elapsed;
+  switchFlash = 0.22;
   playTone('switch');
 }
 
@@ -309,6 +312,7 @@ function update(dt) {
   banner.timer = Math.max(0, banner.timer - dt);
   popup.timer = Math.max(0, popup.timer - dt);
   hitFlash = Math.max(0, hitFlash - dt);
+  switchFlash = Math.max(0, switchFlash - dt);
 
   if (runState === 'play') {
     elapsed += dt;
@@ -502,6 +506,13 @@ function drawPlayer() {
   ctx.fillStyle = COLORS.hazard;
   ctx.fillRect(x - 16, PLAYER_Y + 18, 7, 3);
   ctx.fillRect(x + 9, PLAYER_Y + 18, 7, 3);
+
+  if (switchFlash > 0) {
+    ctx.globalAlpha = clamp(switchFlash * 4, 0, 1);
+    ctx.fillStyle = COLORS.player;
+    ctx.fillRect(x - 22, PLAYER_Y + 24, 44, 3);
+    ctx.globalAlpha = 1;
+  }
 }
 
 function drawPopup() {
