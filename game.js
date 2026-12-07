@@ -211,12 +211,23 @@ function syncHud() {
   dom.groove.innerHTML = bars;
 
   const beatNumber = Math.max(0, beatIndex % 4) + 1;
-  dom.beat.textContent = 'Beat ' + beatNumber + ' of 4 · combo x' + combo;
+  const upcoming = nextRow();
+  const gapLabel = upcoming ? ['LEFT', 'CENTRE', 'RIGHT'][upcoming.gap] : 'CLEAR';
+  dom.beat.textContent = 'Beat ' + beatNumber + ' of 4 · combo x' + combo + ' · gap ' + gapLabel;
 }
 
 function setMessage(text) {
   dom.message.textContent = text;
   dom.message.classList.toggle('alert', /miss|lost|hit|failed|reset|crash/i.test(text));
+}
+
+function nextRow() {
+  let upcoming = null;
+  for (const row of rows) {
+    if (row.resolved) continue;
+    if (!upcoming || row.arrive < upcoming.arrive) upcoming = row;
+  }
+  return upcoming;
 }
 
 function saveBest() {
@@ -504,6 +515,21 @@ function drawPopup() {
   ctx.globalAlpha = 1;
 }
 
+function drawLaneStrip() {
+  const upcoming = nextRow();
+  const y = H - 24;
+  ctx.fillStyle = COLORS.muted;
+  ctx.font = '9px Consolas, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('NEXT GAP', W / 2, y - 8);
+  for (let lane = 0; lane < 3; lane++) {
+    const active = upcoming && upcoming.gap === lane && runState === 'play';
+    ctx.fillStyle = active ? COLORS.player : '#2b3150';
+    ctx.fillRect(LANES[lane] - 26, y, 52, 9);
+  }
+  ctx.textAlign = 'left';
+}
+
 function drawBanner() {
   if (banner.timer <= 0) return;
   ctx.globalAlpha = clamp(banner.timer, 0, 1);
@@ -549,6 +575,7 @@ function draw() {
   drawRoadMarkings();
   drawRows();
   drawPlayer();
+  drawLaneStrip();
   drawBeatBar();
   drawPopup();
   drawBanner();

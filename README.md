@@ -29,6 +29,7 @@ Touch controls appear on narrow screens.
 - A clean row is **GOOD** (100 points). Switching within 0.3 seconds before the
   crossing is **PERFECT** (150 points).
 - Combo adds 10 points per row, capped at 8 rows. A miss resets the combo.
+- The side panel and the strip under the road name the next open gap.
 - Three misses empty the groove meter and end the run.
 
 ## Levels
