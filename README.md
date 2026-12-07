@@ -52,6 +52,17 @@ Three paired rows arrive 0.6 seconds apart and demand two quick switches.
 
 The run fails when the groove meter reaches zero. Clear both levels to win.
 
+## Playing tips
+
+- Watch the mint chevron and the strip under the road, not the barrier stripes.
+  The gap is the only lane that matters.
+- Switch one lane at a time; the direct keys `1` `2` `3` are there for panic
+  saves across two lanes.
+- On Crossfade, the dashed gold box marks the lane that is about to open. Move
+  after the box becomes the chevron.
+- The perfect window is the last 0.3 seconds before the row crosses the car.
+  Switching early still clears the row and keeps the combo.
+
 ## Tests
 
 ```
